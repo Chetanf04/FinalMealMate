@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Update Restaurant</title>
+
+  <!-- STYLES: copy/paste into your project or leave here inside <head> -->
+  <style>
+    /* Container & form */
+    body{
+      background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 50%);
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: #2c3e50;
+      margin: 0;
+      padding: 30px 16px;
+    }
+
+    .page-wrap {
+      max-width: 640px;
+      margin: 36px auto;
+      padding: 26px;
+    }
+
+    form {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 22px 26px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid rgba(44,62,80,0.06);
+      box-shadow: 0 8px 24px rgba(44,62,80,0.06);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #1f2d3d;
+      text-align: center;
+    }
+
+    /* label & help text */
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 14px 0 6px;
+      color: #34495e;
+    }
+
+    /* inputs */
+    input[type="text"],
+    input[type="url"],
+    input[type="number"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      font-size: 15px;
+      border: 1px solid #d6dfe9;
+      border-radius: 8px;
+      outline: none;
+      transition: box-shadow .18s ease, border-color .18s ease;
+      background: #fbfdff;
+    }
+
+    input[type="text"]:focus,
+    input[type="url"]:focus,
+    input[type="number"]:focus {
+      border-color: #2b7be4;
+      box-shadow: 0 4px 14px rgba(43,123,228,0.12);
+    }
+
+    /* number input tweaks */
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    /* small notes */
+    .note {
+      font-size: 12px;
+      color: #7f8c8d;
+      margin-top: 6px;
+    }
+
+    /* submit button */
+    button[type="submit"] {
+      display: block;
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(90deg, #2b7be4 0%, #1f61c4 100%);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(43,123,228,0.18);
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+
+    button[type="submit"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(43,123,228,0.22);
+    }
+
+    /* responsive */
+    @media (max-width:420px){
+      form { padding: 18px; }
+      h1 { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+ <!-- hello
+  {{restaurant.id}}
+  {{restaurant.name}}
+  {{restaurant.rating}}
+  <img src="{{restaurant.picture}}"/> -->
+
+  <div class="page-wrap">
+    <form method="POST" action="{% url 'update_restaurant' restaurant.id %}">
+      <h1>Update Restaurant</h1>
+
+      {% csrf_token %}
+      <label for="name">Restaurant Name:</label>
+      <input type="text" id="name" name="name" value="{{ restaurant.name }}"><br>
+
+      <label for="picture">Picture URL:</label>
+      <input type="url" id="picture" name="picture" value="{{ restaurant.picture }}"><br>
+
+      <label for="cuisine">Cuisine:</label>
+      <input type="text" id="cuisine" name="cuisine" value="{{ restaurant.cuisine }}" required><br>
+
+      <label for="rating">Rating:</label>
+      <input type="number" id="rating" name="rating" step="0.1" min="0" max="5" value="{{ restaurant.rating }}"><br>
+
+      <button type="submit">Update Restaurant</button>
+    </form>
+  </div>
+</body>
+</html>
